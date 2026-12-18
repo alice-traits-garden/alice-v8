@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أليس · شاشة المدرس</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  #s-teach{overflow-y:auto;scrollbar-width:none}
+  #s-teach::-webkit-scrollbar{display:none}
+  .roster{border-top:1px solid var(--line);margin-top:18px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+    background:transparent;border:0;border-bottom:1px solid var(--line);padding:14px 0;font:inherit;
+    color:var(--ink);cursor:pointer;text-align:right}
+  .row .nm{font-size:16px}
+  .row .sub{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--ink-4);margin-top:4px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+  .dot.warn{background:#9A5B23}
+  .card{border:1px solid var(--line);padding:16px;margin-top:16px}
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dotted var(--line);font-size:14px}
+  .kv span:first-child{color:var(--ink-3);font-size:13px}
+  .kv:last-child{border-bottom:0}
+  .note{background:rgba(154,91,35,.08);border:1px solid rgba(154,91,35,.25);padding:12px;margin-top:14px;font-size:13.5px}
+  .stagebox{position:relative;height:190px;background:radial-gradient(78% 62% at 50% 32%,#F0EADA 0%,#E2D9C4 54%,#BFB49B 100%);border:1px solid var(--line)}
+  .stagebox canvas{display:block;width:100%;height:100%}
+</style>
+</head>
+<body>
+<div id="app">
+  <section class="screen on" id="s-teach">
+    <div class="pad wrap" style="padding-bottom:40px">
+      <span class="eyebrow">أليس · شاشة المدرس</span>
+      <h1>فصلك.</h1>
+      <p class="lede">كل طفل عنده ملف من جلسته، والمنهج اللي اتبنى عليه. اللي محتاج انتباهك بيظهر هنا.</p>
+      <div class="roster" id="roster"></div>
+      <div id="detail"></div>
+    </div>
+    <div class="foot"><span>شاشة المدرس · نموذج أولي</span><span>وضع محلي</span></div>
+  </section>
+</div>
+<script src="stage.bundle.js"></script>
+<script src="teacher.js"></script>
+</body>
+</html>

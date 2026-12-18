@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أليس · شاشة الإدارة</title>
+<link rel="stylesheet" href="app.css">
+<style>
+  #s-admin{overflow-y:auto;scrollbar-width:none}
+  #s-admin::-webkit-scrollbar{display:none}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:18px}
+  .kpi{background:var(--paper);padding:14px}
+  .kpi b{display:block;font-size:26px;font-weight:400;line-height:1.1}
+  .kpi span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--ink-4);margin-top:6px}
+  .sec{margin-top:22px}
+  .sec h2{font-size:15px;font-weight:400;margin:0 0 4px}
+  .line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .line .lbl{color:var(--ink-2)}
+  .line .num{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+  .bar{height:3px;background:var(--paper-2);margin-top:6px}
+  .bar i{display:block;height:3px;background:var(--accent)}
+  .flag{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+  .flag em{font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:#9A5B23}
+  .status{border:1px solid var(--line);padding:14px;margin-top:20px;font-size:13.5px;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div id="app">
+  <section class="screen on" id="s-admin">
+    <div class="pad wrap" style="padding-bottom:44px">
+      <span class="eyebrow">أليس · شاشة الإدارة</span>
+      <h1>الصورة الكبيرة.</h1>
+      <p class="lede">مدارس وفصول وأطفال، والطرق اللي بتشتغل، وأحداث الأمان المفتوحة. مفيش هنا بيانات طفل واحد بيفتح.</p>
+
+      <div class="kpis">
+        <div class="kpi"><b>3</b><span>مدارس</span></div>
+        <div class="kpi"><b>14</b><span>فصل</span></div>
+        <div class="kpi"><b>312</b><span>طفل</span></div>
+        <div class="kpi"><b>96</b><span>جلسة النهاردة</span></div>
+      </div>
+
+      <div class="sec">
+        <h2>الطرق اللي بنت عليها الجلسات</h2>
+        <p class="fine">كل ملف طفل بيتبني على منهج، والمنهج ده بيوضح مصادره للطفل وللمدرس.</p>
+        <div id="methods"></div>
+      </div>
+
+      <div class="sec">
+        <h2>أحداث أمان مفتوحة</h2>
+        <p class="fine">الجلسة بتقف عند رسالة هادية، والشاشة بتتقفل، والحدث بيظهر هنا لحد ما حد في المدرسة يتصرف.</p>
+        <div id="flags"></div>
+      </div>
+
+      <div class="status" id="status"></div>
+    </div>
+    <div class="foot"><span>شاشة الإدارة · نموذج أولي</span><span>وضع محلي</span></div>
+  </section>
+</div>
+<script src="admin.js"></script>
+</body>
+</html>

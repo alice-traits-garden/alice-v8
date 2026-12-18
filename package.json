@@ -1,0 +1,11 @@
+{
+  "name": "alice-v8",
+  "private": true,
+  "version": "8.0.0",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "sh fetch-models.sh",
+    "start": "node server.mjs"
+  }
+}

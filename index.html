@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أليس · ALICE</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 1. who is she talking to -->
+  <section class="screen on" id="s-start">
+    <div id="stagewrap">
+      <canvas id="stage"></canvas>
+      <span class="tag" id="tag">ALICE</span>
+      <span class="mode" id="mode">وضع محلي · بدون موديل</span>
+    </div>
+    <div class="pad wrap" style="flex:1;display:flex;flex-direction:column;justify-content:center">
+      <span class="eyebrow"><span id="eyebrow-name">ALICE</span> · الجلسة الأولى</span>
+      <h1 id="h1-start">أنا أليس.<br>هنتكلم شوية، وبعدها نبدأ.</h1>
+      <p class="lede">قبل ما نبدأ، عرّفني بنفسك. اسمك إيه؟</p>
+      <div style="margin-top:18px"><input class="field" id="f-name" placeholder="اكتب اسمك" autocomplete="off"></div>
+      <p class="lede" style="margin-top:22px">وأنا أكون مين؟</p>
+      <div class="pick" id="pick">
+        <button type="button" data-form="girl" aria-pressed="true">بنت<small>ALICE</small></button>
+        <button type="button" data-form="boy" aria-pressed="false">ولد<small>ALI</small></button>
+      </div>
+      <div style="margin-top:26px"><button class="btn" id="go" disabled><span>يلا نتكلم</span><span>←</span></button></div>
+    </div>
+    <div class="foot"><span>أليس · نموذج أولي</span><span>الخطوة 1 من 4</span></div>
+  </section>
+
+  <!-- 2. the research she did before asking anything -->
+  <section class="screen" id="s-research">
+    <div class="pad wrap scroll">
+      <span class="eyebrow">الخطوة دي مش سؤال · دي بحث</span>
+      <h1 id="r-h1">قبل ما أسألك، دوّرت إزاي أعرف حد جديد.</h1>
+      <p class="lede">مش هسألك أسئلة من دماغي. دي الطرق اللي بنيت عليها الأسئلة، ودي مصادرها.</p>
+      <p class="fine" id="r-mode">وضع محلي: البحث ده قراءة ثابتة للمصادر الخمسة، مش بحث حقيقي.</p>
+      <div id="methods"></div>
+      <div style="margin:22px 0 8px"><button class="btn" id="r-go"><span>تمام، اسألني</span><span>←</span></button></div>
+      <p class="fine" id="r-foot">المنهج والمصادر بيتبنوا على بحث منشور، والأسئلة نفسها بتتغير حسب إجاباتك.</p>
+    </div>
+    <div class="foot"><span>المنهج</span><span>الخطوة 2 من 4</span></div>
+  </section>
+
+  <!-- 3. the conversation -->
+  <section class="screen" id="s-talk">
+    <div class="talk">
+      <div class="say" id="say">
+        <span class="who" id="who">أليس</span>
+        <p id="line"></p>
+        <button type="button" class="why" id="why-btn">ليه السؤال ده؟</button>
+        <div class="heard" id="heard"></div>
+      </div>
+      <div class="entry">
+        <textarea id="f-say" rows="1" placeholder="اكتب هنا"></textarea>
+        <button type="button" id="send" aria-label="ابعت">↑</button>
+      </div>
+    </div>
+    <div class="foot"><span id="step-label">سؤال 1 من 5</span><span>الخطوة 3 من 4</span></div>
+  </section>
+
+  <!-- 4. the session it built -->
+  <section class="screen" id="s-session">
+    <div class="talk">
+      <div class="say" id="say2">
+        <span class="who" id="who2">أليس</span>
+        <p id="line2"></p>
+        <p class="fine" id="method2"></p>
+        <div class="heard" id="heard2"></div>
+      </div>
+      <div style="padding:0 22px 18px"><button class="btn" id="next"><span>يلا نبدأ</span><span>←</span></button></div>
+    </div>
+    <div class="foot"><span>الجلسة</span><span>الخطوة 4 من 4</span></div>
+  </section>
+
+  <!-- why this question: the method and its source, one tap away -->
+  <div class="sheet" id="why-sheet">
+    <div class="sheet-in">
+      <span class="eyebrow">الطريقة والمصدر</span>
+      <h2 id="why-name"></h2>
+      <p id="why-why"></p>
+      <p class="cite" id="why-cite"></p>
+      <a class="cite-link" id="why-link" target="_blank" rel="noopener">افتح المصدر</a>
+      <div style="margin-top:18px"><button class="btn btn--ghost" id="why-close"><span>تمام</span><span>×</span></button></div>
+    </div>
+  </div>
+
+  <!-- safety: calm, no alarm language -->
+  <div class="calm" id="calm">
+    <span class="eyebrow">أنا هنا</span>
+    <h2>شكراً إنك قلت لي.</h2>
+    <p>اللي قلته مهم، وأنا مش هسيبك لوحدك فيه.</p>
+    <p>هستنى معاك، وحد كبير بيساعد في الحاجات دي هيعرف، عشان يبقى معاك حد يقدر يساعدك بجد.</p>
+    <p style="color:var(--ink-3);font-size:14px">مش محتاج تعمل حاجة دلوقتي. اقعد مكانك بس.</p>
+    <span class="chip">الشاشة مقفولة · المدرس هيفتحها</span>
+  </div>
+
+</div>
+<script src="stage.bundle.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
