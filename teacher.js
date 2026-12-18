@@ -43,6 +43,12 @@ function paint(list){
   });
 }
 
+function hideStageWait(){
+  const w = document.querySelector('.stagewait');
+  if (!w) return;
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (w.parentNode) w.remove(); }));
+}
+
 function kv(k, v){ return '<div class="kv"><span>' + k + '</span><span>' + v + '</span></div>'; }
 
 function open_(i, list){
@@ -51,7 +57,7 @@ function open_(i, list){
   const host = document.getElementById('detail');
   host.innerHTML =
     '<div class="card">' +
-      '<div class="stagebox"><canvas id="t-stage"></canvas></div>' +
+      '<div class="stagebox"><canvas id="t-stage"></canvas><div class="stagewait">بتظهر أليس…</div></div>' +
       '<h2 style="font-size:20px;font-weight:400;margin:16px 0 4px">' + c.name + '</h2>' +
       (c.real ? '<p class="fine">الملف ده جاي من جلسة الطفل على السيرفر، مش بيانات تجريبية.</p>' : '') +
       '<p class="fine">' + (c.locked ? 'الشاشة مقفولة من جلسة النهاردة. المدرس هو اللي يفتحها.' : 'الشاشة مفتوحة، آخر جلسة ' + c.seen) + '</p>' +
@@ -88,7 +94,11 @@ async function mountStage(form){
     STAGE.hairTrim = { girl: 89 };
     const box = document.querySelector('.stagebox');
     if (!STAGE.renderer){ await STAGE.mount(box.querySelector('canvas')); }
-    else { box.innerHTML = ''; const d = STAGE.renderer.domElement; d.style.width = '100%'; d.style.height = '100%'; box.appendChild(d); }
+    else {
+      box.innerHTML = '';
+      const d = STAGE.renderer.domElement; d.style.width = '100%'; d.style.height = '100%'; box.appendChild(d);
+      const w = document.createElement('div'); w.className = 'stagewait'; w.textContent = 'بتظهر أليس…'; box.appendChild(w);
+    }
     await STAGE.load(form);
     STAGE.setMood('warm');
     const h = STAGE.vrm.humanoid.getNormalizedBoneNode('head');
@@ -96,7 +106,12 @@ async function mountStage(form){
     STAGE.camera.fov = 26; STAGE.camera.updateProjectionMatrix();
     STAGE.camera.position.set(0, p.y - 0.02, 1.75);
     STAGE.camera.lookAt(0, p.y - 0.05, 0);
-  } catch (e){}
+    hideStageWait();
+  } catch (e){
+    console.error('teacher stage: ALICE failed to load', e);
+    const w = document.querySelector('.stagewait');
+    if (w) w.textContent = 'تعذر تحميل أليس';
+  }
 }
 
 (async () => {

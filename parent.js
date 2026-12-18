@@ -12,6 +12,12 @@ const STYLE_TXT = {
   mixed: 'بتفهم لما تشوف وتجرب مع بعض.'
 };
 
+function hideStageWait(){
+  const w = document.querySelector('.stagewait');
+  if (!w) return;
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (w.parentNode) w.remove(); }));
+}
+
 function kv(k, v){ return '<div class="kv"><span>' + k + '</span><span>' + v + '</span></div>'; }
 
 async function loadReal(){
@@ -34,7 +40,7 @@ async function loadReal(){
 function paint(){
   document.getElementById('body').innerHTML =
   '<div class="card">' +
-    '<div class="stagebox"><canvas id="p-stage"></canvas></div>' +
+    '<div class="stagebox"><canvas id="p-stage"></canvas><div class="stagewait">بتظهر أليس…</div></div>' +
     '<div style="margin-top:14px">' +
       kv('الجلسات', String(CHILD.p.sessions)) +
       kv('اتكلمنا عن', CHILD.p.interest) +
@@ -69,5 +75,10 @@ function paint(){
     STAGE.camera.fov = 26; STAGE.camera.updateProjectionMatrix();
     STAGE.camera.position.set(0, p.y - 0.02, 1.8);
     STAGE.camera.lookAt(0, p.y - 0.06, 0);
-  } catch (e){}
+    hideStageWait();
+  } catch (e){
+    console.error('parent stage: ALICE failed to load', e);
+    const w = document.querySelector('.stagewait');
+    if (w) w.textContent = 'تعذر تحميل أليس';
+  }
 })();
